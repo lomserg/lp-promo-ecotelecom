@@ -1,9 +1,9 @@
 RewriteEngine On
 
-RewriteBase /
+RewriteBase /lp-php/
 
 # Специальная кампания
-RewriteRule ^special/?$ index.php?region=special [L,QSA]
+RewriteRule ^special/?$ index.php?campaign=special [L,QSA]
 
 # Территории
 RewriteRule ^odintsovo/?$ index.php?region=odintsovo [L,QSA]

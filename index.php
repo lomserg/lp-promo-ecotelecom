@@ -1,29 +1,21 @@
 <?php
-
 // Базовый путь
 $basePath = (strpos($_SERVER['HTTP_HOST'], 'localhost') !== false)
     ? '/lp-php'
     : '';
-
-
-
-// Загружаем территории
-$territories = require __DIR__ . '/data/territories.php';
-
-// Определяем территорию
-$region = $_GET['region'] ?? 'default';
-$territory = $territories[$region] ?? null;
-
 // Определяем кампанию
-$campaign = $territory['campaign'] ?? 'main';
+$campaign = $_GET['campaign'] ?? 'main';
+
+// Защита от подключения произвольных файлов
+if (!in_array($campaign, ['main', 'special'], true)) {
+    $campaign = 'main';
+}
 
 // Загружаем настройки кампании
 $campaignConfig = require __DIR__ . "/data/campaigns/{$campaign}.php";
 
-// Объединяем настройки
 // Настройки по умолчанию
 $defaultConfig = [
-    'city' => '',
     'seo' => [
         'title' => 'Экотелеком — интернет-провайдер',
         'description' => '',
@@ -36,23 +28,20 @@ $defaultConfig = [
 // Объединяем настройки
 $config = array_replace_recursive(
     $defaultConfig,
-    $campaignConfig,
-    $territory ?? []
+    $campaignConfig
 );
 
-// Загружаем тарифы 
+// Загружаем тарифы
 $tarifs = file_get_contents(
     __DIR__ . '/data/tarifs/' . $campaignConfig['tarifs_file']
 );
 
 $tarifs_json = json_decode($tarifs, true);
 
-// Загружаем FAQ (пока старый общий файл)
+// Загружаем FAQ
 $faqFile = __DIR__ . "/data/faq/{$campaign}.json";
-
 $faqData = file_get_contents($faqFile);
 $faqData_json = json_decode($faqData, true);
-
 
 // Подключаем header
 include __DIR__ . '/inc/header.inc.php';
@@ -324,8 +313,7 @@ if (!empty($params)) {
     </h2>
 
     <div class="contact-box">
-        <form action="<?= $basePath ?>/php/form1.php" method="post" id="form1" name="call-form" autocomplete="off">
-
+        <form action="<?= $basePath ?>/mail.php" method="post" id="form1" name="call-form" autocomplete="off">
             <label class="fs-200" for="name1">Имя</label>
             <input type="text" name="name" id="name1" class="field" placeholder="Например: Сергей" required />
 

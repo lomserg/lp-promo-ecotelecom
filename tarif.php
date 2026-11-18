@@ -1,27 +1,22 @@
 <?php
 
-
 // Базовый путь
 $basePath = (strpos($_SERVER['HTTP_HOST'], 'localhost') !== false)
     ? '/lp-php'
     : '';
 
-// Загружаем территории
-$territories = require __DIR__ . '/data/territories.php';
-
-// Определяем территорию
-$region = $_GET['region'] ?? 'default';
-$territory = $territories[$region] ?? null;
-
 // Определяем кампанию
-$campaign = $territory['campaign'] ?? 'main';
+$campaign = $_GET['campaign'] ?? 'main';
+
+if (!in_array($campaign, ['main', 'special'], true)) {
+    $campaign = 'main';
+}
 
 // Загружаем настройки кампании
 $campaignConfig = require __DIR__ . "/data/campaigns/{$campaign}.php";
 
-// Настройки по умолчанию
+// Общие настройки
 $defaultConfig = [
-    'city' => '',
     'seo' => [
         'title' => 'Экотелеком — интернет-провайдер',
         'description' => '',
@@ -34,24 +29,22 @@ $defaultConfig = [
 // Объединяем настройки
 $config = array_replace_recursive(
     $defaultConfig,
-    $campaignConfig,
-    $territory ?? []
+    $campaignConfig
 );
 
-// Загружаем тарифы нужной кампании
-$tarifsFile = $campaignConfig['tarifs_file'];
-
+// Загружаем тарифы
 $tarifs = file_get_contents(
-    __DIR__ . '/data/tarifs/' . $tarifsFile
+    __DIR__ . '/data/tarifs/' . $campaignConfig['tarifs_file']
 );
+
 $tarifs_json = json_decode($tarifs, true);
+
+// Получаем ID тарифа
+$tarifId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+// Подключаем header
+include __DIR__ . '/inc/header.inc.php';
 ?>
-
-
-
-
-
-<?php include __DIR__ . '/inc/header.inc.php'; ?>
 <style>
 body {
     font-family: 'Montserrat', sans-serif;
@@ -344,7 +337,7 @@ input::placeholder {
 <main class="tarif-main">
     <div class="tarif-container">
         <?php foreach ($tarifs_json as $tarif): ?>
-        <?php if ((int)$tarif['id'] === (int)$_GET['id']): ?>
+        <?php if ($tarifId && (int)$tarif['id'] === $tarifId): ?>
         <section class="tarif-info">
             <ul class="tarif-features">
                 <h1><?php echo $tarif['name']; ?></h1>
@@ -385,8 +378,8 @@ input::placeholder {
         <?php endforeach; ?>
         <section class="form-section">
             <h2>Заявка на подключение</h2>
-            <form action="<?= $basePath ?>/php/form1.php" method="post" id="form1" name="call-form">
-                <label class="fs-200" for="name1">Имя</label>
+            <form action="<?= $basePath ?>/mail.php" method="post" id="form1" name="call-form"> <label class="fs-200"
+                    for="name1">Имя</label>
                 <input type="text" name="name" id="name1" class="field" required />
                 <label class="fs-200" for="phone1">Телефон</label>
                 <input type="tel" class="field" data-tel-input maxlength="18" name="number" id="phone1" required />
@@ -417,7 +410,8 @@ input::placeholder {
             </form>
         </section>
     </div>
-    <a href="<?= $basePath ?>/" class="back-link">
+    <a href="<?= $basePath ?>/?campaign=<?= htmlspecialchars($campaign, ENT_QUOTES, 'UTF-8') ?>#tarif_block"
+        class="back-link">
         ← Назад
     </a>
 </main>
@@ -506,11 +500,9 @@ document.getElementById('form1').addEventListener('submit', function() {
     btn.disabled = true;
     btn.innerText = 'Отправка...';
 
-    ym(49966909, 'reachGoal', 'form_submit', {
-        tariff_id: window.analytics.tariff_id,
-        tariff_name: window.analytics.tariff_name,
-        source: window.analytics.source
-    });
+    if (typeof ym === 'function') {
+        ym(47175648, 'reachGoal', 'form_submit');
+    }
 });
 </script>
 
