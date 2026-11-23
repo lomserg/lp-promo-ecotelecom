@@ -78,7 +78,6 @@
         <div><img src="https://mc.yandex.ru/watch/47175648" style="position:absolute; left:-9999px;" alt="" /></div>
     </noscript>
     <!-- /Yandex.Metrika -->
-    <script src="//code-ya.jivosite.com/widget/dIrCWbDFXD" async></script>
     <header class="header"
         <?php if (strpos($_SERVER['REQUEST_URI'], '/tarif.php') !== false) echo 'style="background: #1b8607; width: 100%"'; ?>>
         <div class="header-content">

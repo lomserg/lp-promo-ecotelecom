@@ -7,6 +7,7 @@ use PHPMailer\PHPMailer\Exception;
 require 'phpmailer/PHPMailer.php';
 require 'phpmailer/SMTP.php';
 require 'phpmailer/Exception.php';
+$mailConfig = require __DIR__ . '/private/mail-config.php';
 
 // Проверка метода
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -47,11 +48,11 @@ try {
     $mail->CharSet = "UTF-8";
     $mail->SMTPAuth = true;
 
-    $mail->Host = 'smtp.gmail.com';
-    $mail->Username = 'fullsatsuma@gmail.com';
-    $mail->Password = 'vbrjqultecxlghke'; // app password
-    $mail->SMTPSecure = 'ssl';
-    $mail->Port = 465;
+    $mail->Host = $mailConfig['host'];
+    $mail->Username = $mailConfig['username'];
+    $mail->Password = $mailConfig['password'];
+    $mail->SMTPSecure = $mailConfig['encryption'];
+    $mail->Port = $mailConfig['port'];
 
     // Отправитель
     $mail->setFrom('fullsatsuma@gmail.com', 'Экотелеком');

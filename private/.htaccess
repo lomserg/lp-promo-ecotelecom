@@ -1,0 +1,5 @@
+Require all denied
+
+# Compatibility with Apache 2.2
+Order allow,deny
+Deny from all
