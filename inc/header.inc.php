@@ -49,8 +49,9 @@
 </head>
 
 <body class="campaign-<?= htmlspecialchars($campaign) ?>">
+
+
     <!-- Yandex.Metrika counter -->
-    <!-- Yandex.Metrika -->
     <script type="text/javascript">
     (function(m, e, t, r, i, k, a) {
         m[i] = m[i] || function() {
@@ -64,26 +65,30 @@
         }
         k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(
             k, a)
-    })
-    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
 
-    ym(47175648, "init", {
+    ym(86787421, 'init', {
+        webvisor: true,
         clickmap: true,
-        trackLinks: true,
+        referrer: document.referrer,
+        url: location.href,
         accurateTrackBounce: true,
-        webvisor: true
+        trackLinks: true
     });
     </script>
     <noscript>
-        <div><img src="https://mc.yandex.ru/watch/47175648" style="position:absolute; left:-9999px;" alt="" /></div>
+        <div><img src="https://mc.yandex.ru/watch/86787421" style="position:absolute; left:-9999px;" alt="" /></div>
     </noscript>
-    <!-- /Yandex.Metrika -->
+    <!-- /Yandex.Metrika counter -->
+
+
+
     <header class="header"
         <?php if (strpos($_SERVER['REQUEST_URI'], '/tarif.php') !== false) echo 'style="background: #1b8607; width: 100%"'; ?>>
         <div class="header-content">
             <div class="logo-header"></div>
             <div class="phone">
-                <a style="text-decoration: none" class="phoneid" href="tel:+74995055551">+7 499 505-55-51</a>
+                <a style="text-decoration: none" class="phoneid" href="tel:+74998017799">+7 499 801-77-99</a>
             </div>
 
         </div>

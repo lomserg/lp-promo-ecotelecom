@@ -140,6 +140,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("utm_medium").value = params.get("utm_medium") || "";
   document.getElementById("utm_campaign").value =
     params.get("utm_campaign") || "";
+  document.getElementById("utm_content").value = params.get("utm_content") || "";
   document.getElementById("utm_term").value = params.get("utm_term") || "";
 });
 document.getElementById("form1").addEventListener("submit", function () {

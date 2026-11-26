@@ -618,6 +618,7 @@ select {
 .campaign-special .hero--special {
   position: relative;
   overflow: hidden;
+  min-height: clamp(38rem, 53vw, 46rem);
   background: linear-gradient(
     79deg,
     rgba(20, 98, 38, 1) 38%,
@@ -625,46 +626,57 @@ select {
   );
 }
 
+.campaign-special .hero--special::before {
+  content: none;
+}
+
 .campaign-special .hero--special .hero__bg-container {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   align-items: center;
-  justify-content: center;
   max-width: 80rem;
-  gap: 2rem;
+  min-height: inherit;
+  gap: 2.5rem;
 }
 
 .campaign-special .hero--special .hero-txt-cta {
   display: flex;
   flex-direction: column;
-  width: 50%;
-  max-width: 600px;
-  margin-top: 4rem;
+  width: 100%;
+  max-width: 35rem;
+  margin: 0;
   align-self: center;
   align-items: flex-start;
-  gap: 1.25rem;
-  padding-top: 5rem;
-  padding-bottom: 5rem;
-  z-index: 2;
+  gap: 1.15rem;
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+  z-index: 1;
 }
 
 .campaign-special .hero--special .hero-img {
-  width: 70%;
-  min-height: 450px;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
   display: flex;
   justify-content: center;
+  align-items: center;
+  z-index: 0;
 }
 
 .campaign-special .hero--special .hero-img img {
   display: block;
   width: 100%;
-  max-height: 90vh;
+  max-height: min(72vh, 42rem);
   object-fit: contain;
 }
 
 .campaign-special .hero--special .hero__title {
   font-family: "GilroyExtraBold";
-  font-size: 70px;
-  line-height: 1;
+  font-size: clamp(3.4rem, 5.5vw, 5.25rem);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
   color: #fff;
   text-shadow:
     0 1px 1px rgba(0, 0, 0, 0.15),
@@ -673,7 +685,10 @@ select {
 
 .campaign-special .hero--special .hero__title-second {
   font-family: "GilroyExtraBold";
-  font-size: 32px;
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
   color: #eff36c;
 }
 
@@ -684,38 +699,68 @@ select {
 }
 
 .campaign-special .hero--special .info-blocks {
+  order: 2;
+  display: flex;
+  gap: 0.6rem;
   margin-top: 0;
+}
+
+.campaign-special .hero--special .info-block {
+  width: auto;
+  min-width: 6.75rem;
+  align-items: flex-start;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.campaign-special .hero--special .button-63 {
+  order: 3;
+  margin-top: 0.25rem;
+  padding: 0.95rem 1.8rem;
+  border-radius: 0.85rem;
 }
 
 /* TABLET */
 
 @media (max-width: 1100px) {
   .campaign-special .hero--special {
+    min-height: 0;
+  }
+
+  .campaign-special .hero--special {
     display: flex;
     align-items: center;
   }
 
   .campaign-special .hero--special .hero__bg-container {
+    display: flex;
     flex-direction: column;
+    justify-content: flex-start;
+    gap: 1rem;
+    padding-top: 3rem;
   }
 
   .campaign-special .hero--special .hero-txt-cta {
     align-items: center;
     justify-content: center;
-    width: 90%;
-    margin-top: 5rem;
+    width: min(90%, 42rem);
+    max-width: none;
+    margin-top: 0;
     padding-top: 0;
     padding-bottom: 0;
   }
 
   .campaign-special .hero--special .hero__title {
-    font-size: 45px;
+    font-size: clamp(3rem, 7vw, 4.5rem);
     text-align: center;
     text-shadow: none;
   }
 
   .campaign-special .hero--special .hero__title-second {
-    font-size: 30px;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
     text-align: center;
   }
 
@@ -724,7 +769,14 @@ select {
   }
 
   .campaign-special .hero--special .hero-img {
-    display: contents;
+    display: flex;
+    width: min(100%, 43rem);
+    min-height: 0;
+    margin: 0 auto 2rem;
+  }
+
+  .campaign-special .hero--special .hero-img img {
+    max-height: 48vh;
   }
 
   .campaign-special .hero--special .info-block img {
@@ -745,12 +797,12 @@ select {
   }
 
   .campaign-special .hero--special .hero__title {
-    font-size: 33px;
+    font-size: clamp(2.7rem, 11vw, 3.5rem);
     text-align: center;
   }
 
   .campaign-special .hero--special .hero__title-second {
-    font-size: 16px;
+    font-size: clamp(1.35rem, 5.5vw, 1.8rem);
     text-shadow: none;
     white-space: nowrap;
   }
@@ -761,7 +813,8 @@ select {
   }
 
   .campaign-special .hero--special .hero-img img {
-    width: 300px;
+    width: 100%;
+    max-height: none;
   }
 
   .campaign-special .hero--special .hero__bg-bigtitle {
@@ -773,7 +826,32 @@ select {
   }
 
   .campaign-special .hero--special .info-blocks {
-    margin-top: 0;
+    display: flex;
+    width: 100%;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+  }
+
+  .campaign-special .hero--special .info-block {
+    flex: 1 1 0;
+    min-width: 0;
+    align-items: center;
+    padding: 0.65rem 0.35rem;
+    border-radius: 0.75rem;
+  }
+
+  .campaign-special .hero--special .info-block-feature {
+    font-size: clamp(1.65rem, 8vw, 2.25rem);
+  }
+
+  .campaign-special .hero--special .info-block-text {
+    font-size: clamp(0.62rem, 2.7vw, 0.75rem);
+    letter-spacing: 0.025em;
+    white-space: nowrap;
+  }
+
+  .campaign-special .hero--special .button-63 {
+    width: min(100%, 22rem);
   }
 
   .campaign-special .hero--special .hero__title--sub {
@@ -907,10 +985,10 @@ select {
   background: linear-gradient(135deg, #e9831e, #c23322);
   color: #fff;
   text-decoration: none;
-  font-family: "Inter", sans-serif;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: 0.4px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   border-radius: 14px;
   cursor: pointer;
@@ -954,20 +1032,38 @@ select {
 .campaign-main .hero__bg {
   position: relative;
   overflow: hidden;
+  isolation: isolate;
+  min-height: clamp(38rem, 53vw, 46rem);
   background: linear-gradient(
-    2deg,
-    rgba(20, 79, 54, 1) 0%,
-    rgba(3, 34, 24, 1) 71%
+    112deg,
+    #082a20 0%,
+    #0b3b2b 52%,
+    #06251c 100%
   );
 }
 
+.campaign-main .hero__bg::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(68vw, 66rem);
+  aspect-ratio: 1;
+  top: 50%;
+  right: -14rem;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(47, 190, 103, 0.23), rgba(47, 190, 103, 0) 68%);
+  pointer-events: none;
+}
+
 .campaign-main .hero__bg-container {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   align-items: center;
-  justify-content: start;
   max-width: 80rem;
-  gap: 2rem;
-  height: 100%;
+  min-height: inherit;
+  gap: 1rem;
 }
 
 .campaign-main .primary-navigation {
@@ -975,40 +1071,73 @@ select {
 }
 
 .campaign-main .hero-img {
-  width: 70%;
+  width: 68%;
+  height: 100%;
   min-height: 450px;
   display: flex;
-  justify-content: center;
+  align-items: flex-end;
+  justify-content: flex-end;
   position: absolute;
   bottom: 0;
   right: 0;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .campaign-main .hero-txt-cta {
   display: flex;
   flex-direction: column;
-  width: 50%;
-  max-width: 600px;
-  margin-top: 4rem;
+  width: min(48%, 39rem);
+  max-width: 39rem;
+  margin: 0;
   align-self: center;
   align-items: flex-start;
-  gap: 1.25rem;
-  padding-top: 5rem;
-  padding-bottom: 5rem;
-  z-index: 2;
+  gap: 1.1rem;
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+  z-index: 1;
 }
 
 .campaign-main .hero-img img {
   display: block;
-  max-height: 90vh;
+  max-height: min(88vh, 48rem);
   width: 100%;
+  object-fit: contain;
+  object-position: bottom right;
+}
+
+.campaign-main .info-blocks {
+  order: 2;
+  display: flex;
+  gap: 0.65rem;
+  margin: 0.55rem 0 0.25rem;
+}
+
+.campaign-main .info-block {
+  width: auto;
+  min-width: 7.25rem;
+  align-items: flex-start;
+  padding: 0.85rem 1rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.075);
+  backdrop-filter: blur(8px);
+}
+
+.campaign-main .button-63 {
+  order: 3;
+  margin-top: 0.35rem;
+  padding: 0.95rem 1.8rem;
+  border-radius: 0.85rem;
 }
 
 .campaign-main .hero__title {
   font-family: "GilroyExtraBold";
-  font-size: 70px;
+  font-size: clamp(3.6rem, 6.4vw, 6rem);
   color: #fff;
-  line-height: 1;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
   text-shadow:
     0 1px 1px rgba(0, 0, 0, 0.15),
     0 4px 6px rgba(0, 0, 0, 0.15);
@@ -1021,8 +1150,11 @@ select {
 }
 
 .campaign-main .hero__title-second {
-  font-size: 32px;
+  font-size: clamp(1.8rem, 3vw, 2.75rem);
   font-family: "GilroyExtraBold";
+  line-height: 1.1;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
   background-image: linear-gradient(#e9831e, #c23322);
   color: transparent;
   background-clip: text;
@@ -1068,21 +1200,22 @@ select {
   }
 
   .campaign-main .hero__title {
-    font-size: 45px;
+    font-size: clamp(3rem, 7vw, 4.5rem);
     text-align: center;
     text-shadow: none;
   }
 
   .campaign-main .hero__title-second {
-    font-size: 30px;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
     text-align: center;
   }
 
   .campaign-main .hero-txt-cta {
     align-items: center;
     justify-content: center;
-    width: 90%;
-    margin-top: 5rem;
+    width: min(90%, 42rem);
+    max-width: none;
+    margin-top: 0;
     padding-top: 0;
     padding-bottom: 0;
   }
@@ -1094,14 +1227,31 @@ select {
   .campaign-main .hero__bg {
     align-items: center;
     display: flex;
+    min-height: 0;
   }
 
   .campaign-main .hero__bg-container {
+    display: flex;
     flex-direction: column;
+    justify-content: flex-start;
+    gap: 1rem;
+    padding-top: 3rem;
   }
 
   .campaign-main .hero-img {
-    display: contents;
+    position: relative;
+    inset: auto;
+    display: flex;
+    justify-content: center;
+    width: min(100%, 43rem);
+    min-height: 0;
+    height: auto;
+    margin: -1rem auto 0;
+  }
+
+  .campaign-main .hero-img img {
+    max-height: 50vh;
+    object-position: center bottom;
   }
 
   .campaign-main .info-block img {
@@ -1122,12 +1272,12 @@ select {
   }
 
   .campaign-main .hero__title {
-    font-size: 33px;
+    font-size: clamp(2.7rem, 11vw, 3.5rem);
     text-align: center;
   }
 
   .campaign-main .hero__title-second {
-    font-size: 16px;
+    font-size: clamp(1.4rem, 6vw, 1.8rem);
     text-shadow: none;
     white-space: nowrap;
   }
@@ -1139,11 +1289,13 @@ select {
   .campaign-main .hero-txt-cta {
     align-items: center;
     justify-content: center;
+    gap: 0.8rem;
   }
 
   .campaign-main .hero-img img {
     display: block;
-    width: 300px;
+    width: min(100%, 24rem);
+    max-height: none;
   }
 
   .campaign-main .hero__bg-bigtitle {
@@ -1155,7 +1307,32 @@ select {
   }
 
   .campaign-main .info-blocks {
-    margin-top: 0;
+    display: flex;
+    width: 100%;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+  }
+
+  .campaign-main .info-block {
+    flex: 1 1 0;
+    min-width: 0;
+    align-items: center;
+    padding: 0.65rem 0.35rem;
+    border-radius: 0.75rem;
+  }
+
+  .campaign-main .info-block-feature {
+    font-size: clamp(1.65rem, 8vw, 2.25rem);
+  }
+
+  .campaign-main .info-block-text {
+    font-size: clamp(0.62rem, 2.7vw, 0.75rem);
+    letter-spacing: 0.025em;
+    white-space: nowrap;
+  }
+
+  .campaign-main .button-63 {
+    width: min(100%, 22rem);
   }
 
   .campaign-main .btn {
@@ -1301,13 +1478,16 @@ select {
   color: #fff;
   font-family: "GilroyExtraBold";
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 .info-block-feature {
-  font-size: 56px;
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  letter-spacing: -0.04em;
 }
 
 .info-block-text {
-  font-size: 16px;
+  font-size: 0.875rem;
+  letter-spacing: 0.055em;
   text-transform: uppercase;
 }
 .info-block img {
@@ -1399,6 +1579,61 @@ input {
   align-items: center;
   grid-template-columns: 1fr 2fr 1fr;
   grid-template-rows: 100px 200px;
+}
+
+.cookie-notice {
+  position: fixed;
+  z-index: 10000;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  width: min(38rem, calc(100vw - 2.5rem));
+  padding: 1rem 1.1rem 1rem 1.35rem;
+  color: #fff;
+  background: #102b22;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 1rem;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.cookie-notice[hidden] {
+  display: none;
+}
+
+.cookie-notice p {
+  margin: 0;
+}
+
+.cookie-notice__button {
+  flex: 0 0 auto;
+  min-width: 4.5rem;
+  padding: 0.65rem 1rem;
+  color: #102b22;
+  background: #eff36c;
+  border: 0;
+  border-radius: 0.65rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cookie-notice__button:hover {
+  background: #e5ed44;
+}
+
+@media (max-width: 600px) {
+  .cookie-notice {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: calc(100vw - 1.5rem);
+    gap: 0.75rem;
+    padding: 0.85rem;
+    font-size: 0.82rem;
+  }
 }
 
 .footer-main,

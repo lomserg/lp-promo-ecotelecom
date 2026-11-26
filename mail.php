@@ -58,7 +58,7 @@ try {
     $mail->setFrom('fullsatsuma@gmail.com', 'Экотелеком');
 
     // Получатели
-    $mail->addAddress('lomov@ecotelecom.ru');
+    $mail->addAddress('lomov@ecotelecom.ru', 'v.simukhin@ecotelecom.ru', 'b.gudov@ecotelecom.ru');
     //$mail->addAddress('v.simukhin@ecotelecom.ru');
     //$mail->addAddress('b.gudov@ecotelecom.ru');
 

@@ -327,6 +327,7 @@ if (!empty($params)) {
             <input type="hidden" name="utm_source" id="utm_source">
             <input type="hidden" name="utm_medium" id="utm_medium">
             <input type="hidden" name="utm_campaign" id="utm_campaign">
+            <input type="hidden" name="utm_content" id="utm_content">
             <input type="hidden" name="utm_term" id="utm_term">
             <input type="hidden" name="page_url" id="page_url">
 

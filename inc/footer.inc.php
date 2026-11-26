@@ -8,7 +8,7 @@
             Продолжая использовать наш сайт, вы даете согласие на обработку файлов
             Cookies и других пользовательских данных
         </p>
-        <p class="footer-fineprint fs-100">© Экотелеком 2025</p>
+        <p class="footer-fineprint fs-100">© Экотелеком 2026</p>
     </div>
     <ul class="social-list">
         <li class="social-item">
@@ -21,6 +21,11 @@
     </ul>
 </footer>
 
+<aside class="cookie-notice" id="cookieNotice" aria-label="Уведомление об использовании cookie" hidden>
+    <p>Мы используем файлы cookie для работы сайта и анализа посещаемости.</p>
+    <button class="cookie-notice__button" id="cookieNoticeAccept" type="button">ОК</button>
+</aside>
+
 
 
 
@@ -31,6 +36,30 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+    const cookieNotice = document.getElementById('cookieNotice');
+    const cookieNoticeAccept = document.getElementById('cookieNoticeAccept');
+
+    if (cookieNotice && cookieNoticeAccept) {
+        let accepted = false;
+
+        try {
+            accepted = localStorage.getItem('cookieNoticeAccepted') === 'true';
+        } catch (error) {
+            // The notice still works when browser storage is unavailable.
+        }
+
+        cookieNotice.hidden = accepted;
+        cookieNoticeAccept.addEventListener('click', function() {
+            cookieNotice.hidden = true;
+
+            try {
+                localStorage.setItem('cookieNoticeAccepted', 'true');
+            } catch (error) {
+                // Keep the notice dismissed for the current page view.
+            }
+        });
+    }
+
     const pageUrl = document.getElementById('page_url');
 
     if (pageUrl) {
@@ -42,6 +71,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const utmSource = document.getElementById('utm_source');
     const utmMedium = document.getElementById('utm_medium');
     const utmCampaign = document.getElementById('utm_campaign');
+    const utmContent = document.getElementById('utm_content');
     const utmTerm = document.getElementById('utm_term');
 
     if (utmSource) {
@@ -54,6 +84,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (utmCampaign) {
         utmCampaign.value = params.get('utm_campaign') || '';
+    }
+
+    if (utmContent) {
+        utmContent.value = params.get('utm_content') || '';
     }
 
     if (utmTerm) {
