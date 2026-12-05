@@ -15,7 +15,7 @@
   {
     "id": 2,
     "name": "ХИТ",
-    "promo": false,
+    "promo": true,
     "speed": 300,
     "price": 710,
     "price2": 470,

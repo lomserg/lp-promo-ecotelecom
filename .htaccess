@@ -1,7 +1,5 @@
 RewriteEngine On
 
-RewriteBase /
-
 # Специальная кампания
 RewriteRule ^special/?$ index.php?region=special [L,QSA]
 

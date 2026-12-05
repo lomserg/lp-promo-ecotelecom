@@ -8,7 +8,7 @@
             <a href="#tarif_block" class="button-63">Подробнее</a>
             <div class="info-blocks">
                 <div class="info-block">
-                    <div class="info-block-feature fs-300 uppercase fw-bold">300</div>
+                    <div class="info-block-feature fs-300 uppercase fw-bold">500</div>
                     <div class="info-block-text">Мбит/с</div>
                 </div>
                 <div class="info-block">

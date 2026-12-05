@@ -8,7 +8,7 @@
             Продолжая использовать наш сайт, вы даете согласие на обработку файлов
             Cookies и других пользовательских данных
         </p>
-        <p class="footer-fineprint fs-100">© Экотелеком 2025</p>
+        <p class="footer-fineprint fs-100">© Экотелеком 2026</p>
     </div>
     <ul class="social-list">
         <li class="social-item">
@@ -20,6 +20,11 @@
                             class="fab fa-instagram"></i></a></li>-->
     </ul>
 </footer>
+
+<aside class="cookie-notice" id="cookieNotice" aria-label="Уведомление об использовании cookie" hidden>
+    <p>Мы используем файлы cookie для работы сайта и анализа посещаемости.</p>
+    <button class="cookie-notice__button" id="cookieNoticeAccept" type="button">ОК</button>
+</aside>
 
 <!-- Andata Tag Manager Code -->
 <script type="application/javascript"
@@ -84,6 +89,24 @@ _tmr.push({
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+    const cookieNotice = document.getElementById('cookieNotice');
+    const cookieNoticeAccept = document.getElementById('cookieNoticeAccept');
+
+    if (cookieNotice && cookieNoticeAccept) {
+        let accepted = false;
+        try {
+            accepted = localStorage.getItem('cookieNoticeAccepted') === 'true';
+        } catch (error) {}
+
+        cookieNotice.hidden = accepted;
+        cookieNoticeAccept.addEventListener('click', function() {
+            cookieNotice.hidden = true;
+            try {
+                localStorage.setItem('cookieNoticeAccepted', 'true');
+            } catch (error) {}
+        });
+    }
+
     const pageUrl = document.getElementById('page_url');
 
     if (pageUrl) {

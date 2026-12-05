@@ -1,9 +1,21 @@
 <?php
 
-// Базовый путь
-$basePath = (strpos($_SERVER['HTTP_HOST'], 'localhost') !== false)
-    ? '/lp-php'
-    : '';
+// Базовый URL-каталог проекта относительно document root.
+// SCRIPT_NAME не подходит: при rewrite на /special он может содержать /special.
+$documentRoot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
+$projectRoot = realpath(__DIR__);
+$basePath = '';
+
+if ($documentRoot !== false && $projectRoot !== false) {
+    $documentRoot = rtrim(str_replace('\\', '/', $documentRoot), '/');
+    $projectRoot = str_replace('\\', '/', $projectRoot);
+
+    if (strcasecmp($projectRoot, $documentRoot) === 0) {
+        $basePath = '';
+    } elseif (stripos($projectRoot, $documentRoot . '/') === 0) {
+        $basePath = substr($projectRoot, strlen($documentRoot));
+    }
+}
 
 
 

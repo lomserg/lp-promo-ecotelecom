@@ -33,7 +33,47 @@
   <script src="https://unpkg.com/tippy.js@6" defer></script> -->
     <link rel="icon" href="<?= $basePath ?>/img/favicon.ico">
 
-    <link rel="stylesheet" href="<?= $basePath ?>/index.css">
+    <style>
+    #styles-loading-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 20000;
+        display: grid;
+        place-items: center;
+        background: #0b2d21;
+    }
+
+    #styles-loading-screen::after {
+        content: "";
+        width: 2.75rem;
+        height: 2.75rem;
+        border: 4px solid rgba(255, 255, 255, 0.28);
+        border-top-color: #eff36c;
+        border-radius: 50%;
+        animation: styles-loading-spin 0.8s linear infinite;
+    }
+
+    html.styles-loaded #styles-loading-screen {
+        display: none;
+    }
+
+    @keyframes styles-loading-spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+    </style>
+    <link rel="preload" href="<?= $basePath ?>/index.css" as="style"
+        onload="this.onload=null;this.rel='stylesheet';document.documentElement.classList.add('styles-loaded')"
+        onerror="document.documentElement.classList.add('styles-loaded')">
+    <noscript>
+        <style>
+        #styles-loading-screen {
+            display: none !important;
+        }
+        </style>
+        <link rel="stylesheet" href="<?= $basePath ?>/index.css">
+    </noscript>
 
     <script src="<?= $basePath ?>/js/phoneinput.js" defer></script>
     <script src="<?= $basePath ?>/js/index.js" defer></script>
@@ -63,9 +103,12 @@
     })(window, document, "script", "dataLayer", "GTM-NX2BBNR");
     </script>
     <!-- End Google Tag Manager -->
+    <script src="//code.jivo.ru/widget/dIrCWbDFXD" async></script>
+
 </head>
 
 <body class="campaign-<?= htmlspecialchars($campaign) ?>">
+    <div id="styles-loading-screen" aria-label="Загрузка страницы" role="status"></div>
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
     (function(m, e, t, r, i, k, a) {
